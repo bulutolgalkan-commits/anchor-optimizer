@@ -64,6 +64,9 @@ public class AnchorOptimizerClient implements ClientModInitializer {
             return;
         }
 
-        ((MinecraftClientAccessor) client).anchoroptimizer$setItemUseCooldown(0);
+      MinecraftClientAccessor acc = (MinecraftClientAccessor) client;
+if (acc.anchoroptimizer$getItemUseCooldown() > 2) {
+    acc.anchoroptimizer$setItemUseCooldown(2);
+}
     }
 }
